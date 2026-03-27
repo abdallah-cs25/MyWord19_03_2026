@@ -574,6 +574,55 @@ export default function SellerProductsPage() {
                         </div>
                     </div>
                 )}
+
+                {/* Edit Product Modal */}
+                {editingProduct && (
+                    <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+                        <div className="glass-card w-full max-w-lg max-h-[90vh] overflow-y-auto p-6">
+                            <div className="flex items-center justify-between mb-6">
+                                <h2 className="text-xl font-bold text-white">تعديل المنتج</h2>
+                                <button
+                                    onClick={() => setEditingProduct(null)}
+                                    className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 transition"
+                                >
+                                    ✕
+                                </button>
+                            </div>
+                            <form onSubmit={handleEditProduct} className="space-y-4">
+                                <div>
+                                    <label className="block text-sm text-gray-300 mb-2">اسم المنتج (بالإنجليزية)</label>
+                                    <input type="text" value={editForm.name} onChange={(e) => setEditForm({ ...editForm, name: e.target.value })} className="input-field" required />
+                                </div>
+                                <div>
+                                    <label className="block text-sm text-gray-300 mb-2">اسم المنتج (بالعربية)</label>
+                                    <input type="text" value={editForm.nameAr} onChange={(e) => setEditForm({ ...editForm, nameAr: e.target.value })} className="input-field" />
+                                </div>
+                                <div>
+                                    <label className="block text-sm text-gray-300 mb-2">الوصف</label>
+                                    <textarea value={editForm.description} onChange={(e) => setEditForm({ ...editForm, description: e.target.value })} className="input-field min-h-[80px]" />
+                                </div>
+                                <div className="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label className="block text-sm text-gray-300 mb-2">السعر (دج)</label>
+                                        <input type="number" step="0.01" value={editForm.price} onChange={(e) => setEditForm({ ...editForm, price: e.target.value })} className="input-field" required />
+                                    </div>
+                                    <div>
+                                        <label className="block text-sm text-gray-300 mb-2">سعر التخفيض</label>
+                                        <input type="number" step="0.01" value={editForm.salePrice} onChange={(e) => setEditForm({ ...editForm, salePrice: e.target.value })} className="input-field" />
+                                    </div>
+                                </div>
+                                <div>
+                                    <label className="block text-sm text-gray-300 mb-2">المخزون</label>
+                                    <input type="number" value={editForm.stock} onChange={(e) => setEditForm({ ...editForm, stock: e.target.value })} className="input-field" required />
+                                </div>
+                                <div className="flex gap-3 pt-4 border-t border-white/10">
+                                    <button type="submit" className="flex-1 btn-gold">💾 حفظ التعديلات</button>
+                                    <button type="button" onClick={() => setEditingProduct(null)} className="flex-1 bg-white/5 text-gray-300 py-3 rounded-lg hover:bg-white/10 transition">إلغاء</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                )}
             </main>
         </div>
     );

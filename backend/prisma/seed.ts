@@ -19,11 +19,12 @@ async function main() {
     ];
 
     for (const cat of categories) {
-        await prisma.category.upsert({
-            where: { name: cat.name },
-            update: {},
-            create: { ...cat, isActive: true },
-        });
+        const existing = await prisma.category.findFirst({ where: { name: cat.name } });
+        if (!existing) {
+            await prisma.category.create({
+                data: { ...cat, isActive: true },
+            });
+        }
     }
     console.log('✅ Categories created');
 
@@ -108,24 +109,25 @@ async function main() {
     // Create a demo store for the seller user
     const foodCategory = await prisma.category.findFirst({ where: { name: 'Food & Restaurants' } });
     if (foodCategory) {
-        await prisma.store.upsert({
-            where: { slug: 'demo-shop-1' },
-            update: {},
-            create: {
-                sellerId: sellerUser.id,
-                categoryId: foodCategory.id,
-                name: 'Demo Shop',
-                nameAr: 'متجر تجريبي',
-                slug: 'demo-shop-1',
-                description: 'A demo store for testing',
-                address: '123 Main St',
-                city: 'Algiers',
-                wilaya: 'Alger',
-                phone: '0550000002',
-                isActive: true,
-                isVerified: true,
-            },
-        });
+        const existingStore = await prisma.store.findFirst({ where: { sellerId: sellerUser.id, name: 'Demo Shop' } });
+        if (!existingStore) {
+            await prisma.store.create({
+                data: {
+                    sellerId: sellerUser.id,
+                    categoryId: foodCategory.id,
+                    name: 'Demo Shop',
+                    nameAr: 'متجر تجريبي',
+                    description: 'A demo store for testing',
+                    address: '123 Main St',
+                    city: 'Algiers',
+                    latitude: 36.7538,
+                    longitude: 3.0588,
+                    phone: '0550000002',
+                    isActive: true,
+                    isVerified: true,
+                },
+            });
+        }
         console.log('✅ Demo store created');
     }
 
